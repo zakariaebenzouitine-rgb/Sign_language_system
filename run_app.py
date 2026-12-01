@@ -3,8 +3,11 @@ import os
 from tkinter import Tk, Canvas, Button, PhotoImage
 
 # Define the paths for the output and assets
+# Define the output path based on the script location
 OUTPUT_PATH = Path(__file__).parent
-ASSETS_PATH = OUTPUT_PATH / Path(r"C:\Users\HP\Desktop\Sign_language_system\build\assets\frame1")
+    
+# Define the assets path correctly
+ASSETS_PATH = OUTPUT_PATH / Path("build/assets/frame1")
 
 # Function to generate a path relative to the assets folder
 def relative_to_assets(path: str) -> Path:
@@ -12,8 +15,8 @@ def relative_to_assets(path: str) -> Path:
 
 # Function to open the main GUI application
 def open_gui_principale():
-    gui_principale = r"C:\Users\HP\Desktop\Sign_language_system\tk_app.py"
-    os.system("python " + gui_principale)  # Runs the main application script
+    gui_principale = OUTPUT_PATH / "tk_app.py"
+    os.system(f"python {gui_principale}")
 
 # Initialize the Tkinter window
 window = Tk()
